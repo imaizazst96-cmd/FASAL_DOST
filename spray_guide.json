@@ -1,0 +1,124 @@
+{
+  "country": "PK",
+  "version": "2026-12-19",
+  "editor_note": "Use null when there is no verified manufacturer example. These examples are not registration approvals. Set enabled to false to withdraw an entry. Keep disease keys and required IDs stable. If changing wording or product, update the recordings and recordings.json inside voice_notes.zip. No doses.",
+  "tomato": {
+    "early": {
+      "disease": "Early Blight",
+      "enabled": true,
+      "example": {
+        "name": "Score 250 EC",
+        "source": "https://www.syngenta.com.pk/product/crop-protection/score-250-ec-01"
+      },
+      "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases",
+      "required": [
+        "fungal"
+      ],
+      "options": [
+        "gear",
+        "wind",
+        "harvest"
+      ]
+    },
+    "late": {
+      "disease": "Late Blight",
+      "enabled": true,
+      "example": {
+        "name": "Orondis Opti",
+        "source": "https://www.syngenta.com.pk/product/crop-protection/orondis-opti-02"
+      },
+      "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+      "required": [
+        "latecheck"
+      ],
+      "options": [
+        "gear",
+        "wind",
+        "harvest"
+      ]
+    },
+    "septoria": {
+      "disease": "Septoria Leaf Spot",
+      "enabled": true,
+      "example": null,
+      "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases",
+      "required": [
+        "fungal"
+      ],
+      "options": [
+        "gear",
+        "wind",
+        "harvest"
+      ]
+    },
+    "mold": {
+      "disease": "Leaf Mold",
+      "enabled": true,
+      "example": null,
+      "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+      "required": [
+        "airflow",
+        "fungal"
+      ],
+      "options": [
+        "gear",
+        "wind",
+        "harvest"
+      ]
+    },
+    "curl": {
+      "disease": "Yellow Leaf Curl Virus",
+      "enabled": true,
+      "example": null,
+      "source": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/",
+      "required": [
+        "virus"
+      ],
+      "options": []
+    },
+    "healthy": {
+      "disease": "Healthy",
+      "enabled": true,
+      "example": null,
+      "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases",
+      "required": [
+        "noaction"
+      ],
+      "options": []
+    }
+  },
+  "phrases": {
+    "fungal": [
+      "Do not spray from a photo alone. If confirmed, ask whether a protective fungicide registered in Pakistan for this disease on tomatoes is needed.",
+      "Sirf tasveer dekh kar spray na karein. Tasdeeq ke baad zarai afsar se poochein ke kya tamatar ki is bimari ke liye Pakistan mein registered phaphoondi kush dawa zaroori hai."
+    ],
+    "latecheck": [
+      "Contact an agriculture officer today. If confirmed, ask about a product specifically labeled for tomato late blight. Do not assume any fungicide will work.",
+      "Aaj hi zarai afsar se rabta karein. Tasdeeq ke baad tamatar ke late blight ke liye label shuda dawa ka poochein. Har phaphoondi kush dawa is par asar nahin karti."
+    ],
+    "virus": [
+      "A fungicide cannot cure this virus. Check under leaves for whiteflies. Get advice before considering insect control.",
+      "Phaphoondi kush dawa is virus ka ilaaj nahin. Patton ke neeche safed makhi dekhein. Keeron ke spray se pehle zarai afsar se mashwara karein."
+    ],
+    "noaction": [
+      "This photo gives no reason to spray. Keep checking other plants.",
+      "Is tasveer par spray ki zaroorat nazar nahin aati. Doosray poday bhi dekhein."
+    ],
+    "harvest": [
+      "Before any approved spray, check how long the label says to wait before harvesting.",
+      "Kisi bhi manzoor shuda spray se pehle label par dekhein ke phal tornay se pehle kitna intezar karna hai."
+    ],
+    "gear": [
+      "Before any spray, check the label for protective clothing and how long to keep people out of the field.",
+      "Spray se pehle label par hifazati libaas aur khet mein dobara dakhil honay ke waqt ki hidayaat parhein."
+    ],
+    "wind": [
+      "Check wind at the field and the rain free period on the product label. A city forecast cannot tell you it is safe to spray.",
+      "Khet mein hawa aur label par barish se pak waqfa dekhein. Sirf shehar ka mausam dekh kar spray ka faisla na karein."
+    ],
+    "airflow": [
+      "Improve air circulation around the plants and keep the leaves dry.",
+      "Podon ke darmiyan hawa ka guzar behtar banayein aur pattay khushk rakhein."
+    ]
+  }
+}
