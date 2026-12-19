@@ -1,0 +1,629 @@
+{
+  "version": "1.1",
+  "compiled_on": "2026-12-19",
+  "country": "PK",
+  "review": "Pakistan online budget examples checked 2026-12-19. No city-specific dealer quotations or local agronomist approval. Verify before field use.",
+  "cost_policy": {
+    "en": "PKR per acre for one application. Tomato figures cover the product used. Whole packs may cost more. Labour, equipment and delivery are excluded. Wheat figures are published budgets. No estimate authorizes spraying.",
+    "roman_urdu": "Aik dafa spray ka kharcha rupay fi acre mein hai. Tamatar ke liye sirf istemal honay wali dawa ki qeemat hai. Poora pack mehnga par sakta hai. Mazdoori, machine aur delivery alag hain. Gandum ke liye shaya shuda andazay hain. Sirf qeemat dekh kar spray na karein."
+  },
+  "fallback_id": "unclear",
+  "cards": {
+    "early": {
+      "crop": "Tomato",
+      "disease": "Early Blight",
+      "mode": "cnn",
+      "title": {
+        "en": "Possible tomato early blight",
+        "roman_urdu": "Tamatar mein ibtidai jhulsao ka shak"
+      },
+      "symptoms": {
+        "en": "Brown spots with rings",
+        "roman_urdu": "Bhooray daairay walay dhabbay"
+      },
+      "steps": {
+        "en": [
+          "Check lower leaves for brown rings.",
+          "Water at the roots without wetting foliage.",
+          "Avoid handling wet plants."
+        ],
+        "roman_urdu": [
+          "Neechay ke patton par bhooray daairay dekhein.",
+          "Pani jarron mein dein aur pattay khushk rakhein.",
+          "Geelay podon ko haath na lagayein."
+        ]
+      },
+      "spray_note": {
+        "en": "Ask whether a locally registered fungicide is justified after confirmation.",
+        "roman_urdu": "Tasdeeq ke baad poochein ke kya is maslay ke liye registered phaphoondi kush dawa ki zaroorat hai."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "estimate",
+        "min_pkr": 320,
+        "max_pkr": 350,
+        "scope": {
+          "en": "Estimate for one acre, one application. Confirm the local price.",
+          "roman_urdu": "Aik acre par aik dafa spray ka andaza. Maqami qeemat ki tasdeeq karein."
+        },
+        "example_for_costing_only": "Score 250 EC",
+        "method": "Two GrowPak listings for the same pack size, PKR 1,600 and 1,750. Proportional cost equals pack price divided by five using the manufacturer tomato coverage. One shop, not a market survey.",
+        "sources": [
+          "early_manufacturer",
+          "early_price_a",
+          "early_price_b"
+        ]
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "spots",
+        "registry"
+      ]
+    },
+    "healthy": {
+      "crop": "Tomato",
+      "disease": "Healthy",
+      "mode": "cnn",
+      "title": {
+        "en": "No obvious disease on this leaf",
+        "roman_urdu": "Is pattay par bimari nazar nahin aayi"
+      },
+      "symptoms": {
+        "en": "One leaf cannot establish field health",
+        "roman_urdu": "Aik patta poori fasal ka haal nahin batata"
+      },
+      "steps": {
+        "en": [
+          "Inspect other plants too.",
+          "Watch for new spots.",
+          "Photograph any changes."
+        ],
+        "roman_urdu": [
+          "Doosray poday bhi dekhein.",
+          "Naye dhabbon par nazar rakhein.",
+          "Tabdeeli aaye to dobara tasveer lein."
+        ]
+      },
+      "spray_note": {
+        "en": "No spray based on this photo.",
+        "roman_urdu": "Is tasveer ki bunyaad par spray na karein."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "no_spray_proposed",
+        "min_pkr": 0,
+        "max_pkr": 0,
+        "scope": {
+          "en": "No spray proposed. Other care costs are excluded.",
+          "roman_urdu": "Spray tajweez nahin kiya gaya. Dekh bhaal ke doosray kharchay shamil nahin."
+        },
+        "sources": []
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "spots",
+        "registry"
+      ]
+    },
+    "late": {
+      "crop": "Tomato",
+      "disease": "Late Blight",
+      "mode": "cnn",
+      "title": {
+        "en": "Possible tomato late blight · verify today",
+        "roman_urdu": "Tamatar mein late blight ka shak · aaj tasdeeq karayein"
+      },
+      "symptoms": {
+        "en": "Large irregular brown areas, sometimes with a grey-green border",
+        "roman_urdu": "Baray beqaida bhooray dhabbay, kabhi surmai sabz kinaron ke saath"
+      },
+      "steps": {
+        "en": [
+          "Look for spreading brown patches on other leaves and stems.",
+          "Photograph both sides of the leaf and the whole plant.",
+          "Show the photos to a local agriculture officer today. Do not spray based on this image."
+        ],
+        "roman_urdu": [
+          "Doosray patton aur tanon par phailtay bhooray dhabbay dekhein.",
+          "Pattay ke dono rukh aur poore poday ki tasveer lein.",
+          "Aaj hi zarai afsar ko dikhayein. Sirf is tasveer par spray na karein."
+        ]
+      },
+      "spray_note": {
+        "en": "Seek same-day confirmation. Only consider a product specifically labeled for tomato late blight.",
+        "roman_urdu": "Aaj hi tasdeeq karayein. Sirf woh dawa zair-e-ghaur laayein jis ke label par tamatar ka late blight likha ho."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "estimate",
+        "min_pkr": 1744,
+        "max_pkr": 1800,
+        "scope": {
+          "en": "Estimate for one acre, one application. Confirm the local price.",
+          "roman_urdu": "Aik acre par aik dafa spray ka andaza. Maqami qeemat ki tasdeeq karein."
+        },
+        "example_for_costing_only": "Orondis Opti",
+        "method": "National Agro and Zarai Mall listings for equal pack sizes, PKR 1,550 and 1,600. Multiply by 1.125 for the manufacturer tomato coverage, then round to the nearest rupee. A whole-pack purchase may cost more.",
+        "sources": [
+          "late_manufacturer",
+          "late_price_a",
+          "late_price_b"
+        ]
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "late",
+        "registry"
+      ]
+    },
+    "mold": {
+      "crop": "Tomato",
+      "disease": "Leaf Mold",
+      "mode": "cnn",
+      "title": {
+        "en": "Possible tomato leaf mold",
+        "roman_urdu": "Tamatar ke pattay par phaphoondi ka shak"
+      },
+      "symptoms": {
+        "en": "Yellow patches above with olive growth underneath",
+        "roman_urdu": "Ooper peelay dhabbay, neeche zaitooni teh"
+      },
+      "steps": {
+        "en": [
+          "Look for yellow patches on top and olive growth underneath.",
+          "Improve ventilation in tunnels and keep leaves dry.",
+          "Show them to a local agriculture officer."
+        ],
+        "roman_urdu": [
+          "Ooper peelay dhabbay aur neeche zaitooni teh dekhein.",
+          "Tunnel mein hawa ka guzar behtar banayein aur pattay khushk rakhein.",
+          "Maqami zarai afsar ko dikhayein."
+        ]
+      },
+      "spray_note": {
+        "en": "Reduce humidity and improve airflow. Ask an officer before considering a fungicide.",
+        "roman_urdu": "Nami kam karein aur hawa ka guzar behtar banayein. Dawa se pehle zarai afsar se poochein."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "estimate",
+        "min_pkr": 1495,
+        "max_pkr": 2400,
+        "scope": {
+          "en": "Product cost only for one application per acre. Labour and equipment extra. Confirm locally before purchase.",
+          "roman_urdu": "Aik acre par aik dafa sirf dawa ka kharcha. Mazdoori aur machine alag hain. Khareed se pehle maqami qeemat poochein."
+        },
+        "sources": [
+          "kasumin",
+          "kasumin_a",
+          "kasumin_b",
+          "kasumin_c"
+        ],
+        "example_for_costing_only": "Kasumin 2% SL",
+        "method": "Three 600 mL listings at PKR 1,495, 1,550 and 1,800. Prorated using the UPL tomato table and the explicit Tariq Agro tomato range. Low 1495 × 1, high 1800 × 4/3. Budget arithmetic only.",
+        "market": "Pakistan online reference",
+        "city_quote": false,
+        "checked_on": "2026-12-19"
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "mold",
+        "registry"
+      ]
+    },
+    "septoria": {
+      "crop": "Tomato",
+      "disease": "Septoria Leaf Spot",
+      "mode": "cnn",
+      "title": {
+        "en": "Possible Septoria leaf spot",
+        "roman_urdu": "Tamatar mein Septoria ka shak"
+      },
+      "symptoms": {
+        "en": "Small pale spots with dark edges",
+        "roman_urdu": "Gehre kinaron walay halkay dhabbay"
+      },
+      "steps": {
+        "en": [
+          "Check older leaves for small pale spots with dark edges.",
+          "Keep leaves dry when watering.",
+          "Clean tools between plants."
+        ],
+        "roman_urdu": [
+          "Purane patton par gehre kinaron walay chhotay dhabbay dekhein.",
+          "Pani dete waqt pattay khushk rakhein.",
+          "Har poday ke baad auzaar saaf karein."
+        ]
+      },
+      "spray_note": {
+        "en": "Ask whether a locally registered fungicide is justified after confirmation.",
+        "roman_urdu": "Tasdeeq ke baad poochein ke kya is maslay ke liye registered phaphoondi kush dawa ki zaroorat hai."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "estimate",
+        "min_pkr": 1530,
+        "max_pkr": 6168,
+        "scope": {
+          "en": "Broad tomato budget for one application per acre. Product only. UPL groups several diseases together. Confirm the specific use locally.",
+          "roman_urdu": "Tamatar ki kai bimariyon ka mushtarka andaza hai. Aik acre par aik dafa sirf dawa ka kharcha hai. Is bimari ke liye zarai afsar se tasdeeq karein."
+        },
+        "sources": [
+          "novicure",
+          "novicure_a",
+          "novicure_b"
+        ],
+        "example_for_costing_only": "Novicure 40 WG",
+        "method": "Two 1 kg listings at PKR 4,500 and 4,535. UPL groups several tomato diseases in a single broad range. Low 4500 × 0.34, high 4535 × 1.36 rounded. The range is not a Septoria-specific rate.",
+        "market": "Pakistan online reference",
+        "city_quote": false,
+        "checked_on": "2026-12-19"
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "spots",
+        "registry"
+      ]
+    },
+    "curl": {
+      "crop": "Tomato",
+      "disease": "Yellow Leaf Curl Virus",
+      "mode": "cnn",
+      "title": {
+        "en": "Possible tomato yellow leaf curl virus",
+        "roman_urdu": "Tamatar mein peelay pattay murnay walay virus ka shak"
+      },
+      "symptoms": {
+        "en": "Yellow margins and upward curling of new leaves",
+        "roman_urdu": "Naye patton ke peelay kinaray aur ooper ki taraf murao"
+      },
+      "steps": {
+        "en": [
+          "Check new leaves for yellow edges and upward curling.",
+          "Check leaf undersides for whiteflies and photograph the whole plant.",
+          "Ask a local agriculture officer to check the plant."
+        ],
+        "roman_urdu": [
+          "Naye patton ke peelay kinaray aur ooper ki taraf murao dekhein.",
+          "Patton ke neeche safed makhi dekhein aur pooray poday ki tasveer lein.",
+          "Maqami zarai afsar se poda check karayein."
+        ]
+      },
+      "spray_note": {
+        "en": "No spray cures this virus. Ask an agriculture officer to check for whiteflies before considering control.",
+        "roman_urdu": "Spray se is virus ka ilaaj nahin hota. Pehle zarai afsar se safed makhi ki jaanch karwayein."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "estimate",
+        "min_pkr": 1448,
+        "max_pkr": 1500,
+        "scope": {
+          "en": "Only for confirmed whiteflies. No spray cures the virus. This is only the insecticide share per acre for one pass. Bio-Power and labour cost extra.",
+          "roman_urdu": "Sirf safed makhi ki tasdeeq par us ki dawa ka aik dafa ka kharcha fi acre hai. Spray se virus ka ilaaj nahin hota. Bio-Power aur mazdoori alag hain."
+        },
+        "sources": [
+          "movento",
+          "movento_a",
+          "movento_b",
+          "curl"
+        ],
+        "example_for_costing_only": "Movento 240 SC, whitefly component only",
+        "method": "Two 250 mL listings at PKR 2,895 and 3,000. Half of each listing per Bayer tomato coverage, rounded half up. Excludes Bio-Power, labour and equipment. Never display as virus treatment.",
+        "market": "Pakistan online reference",
+        "city_quote": false,
+        "checked_on": "2026-12-19",
+        "requires_confirmed_whiteflies": true
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "curl",
+        "registry"
+      ]
+    },
+    "yellow": {
+      "crop": "Wheat",
+      "disease": "Yellow Rust (Stripe Rust)",
+      "mode": "manual",
+      "title": {
+        "en": "Possible wheat stripe rust",
+        "roman_urdu": "Gehoon mein peeli kangi ka shak"
+      },
+      "symptoms": {
+        "en": "Yellow stripes along the leaf",
+        "roman_urdu": "Pattay par peeli dhaariyan"
+      },
+      "steps": {
+        "en": [
+          "Check upper leaves for yellow stripes.",
+          "Inspect several areas of the field.",
+          "Show affected leaves to an agriculture officer today."
+        ],
+        "roman_urdu": [
+          "Ooper ke patton par peeli dhaariyan dekhein.",
+          "Khet mein kai jagah fasal dekhein.",
+          "Aaj hi mutasira pattay zarai afsar ko dikhayein."
+        ]
+      },
+      "spray_note": {
+        "en": "Ask an agriculture officer to assess the growth stage and upper leaves before deciding on a spray.",
+        "roman_urdu": "Spray ka faisla karne se pehle zarai afsar ko fasal ka marhala aur ooper ke pattay dikhayein."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "estimate",
+        "min_pkr": 1400,
+        "max_pkr": 1800,
+        "scope": {
+          "en": "Estimate for one acre, one application. Confirm the local price.",
+          "roman_urdu": "Aik acre par aik dafa spray ka andaza. Maqami qeemat ki tasdeeq karein."
+        },
+        "example_for_costing_only": null,
+        "method": "AgroHub Academy wheat rust table. Indicative single triazole spray estimate. The source does not itemize labour.",
+        "sources": [
+          "rust_budget"
+        ]
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "rust",
+        "registry"
+      ]
+    },
+    "brown": {
+      "crop": "Wheat",
+      "disease": "Brown Rust (Leaf Rust)",
+      "mode": "manual",
+      "title": {
+        "en": "Possible wheat leaf rust",
+        "roman_urdu": "Gehoon mein bhoori kangi ka shak"
+      },
+      "symptoms": {
+        "en": "Scattered orange spots",
+        "roman_urdu": "Bikhray huay narangi dhabbay"
+      },
+      "steps": {
+        "en": [
+          "Look for scattered orange spots.",
+          "Inspect upper leaves at several sites.",
+          "Record the crop stage and show affected leaves to an agriculture officer."
+        ],
+        "roman_urdu": [
+          "Bikhray huay narangi dhabbay dekhein.",
+          "Kai jagah ooper ke pattay dekhein.",
+          "Fasal ka marhala likhein aur mutasira pattay zarai afsar ko dikhayein."
+        ]
+      },
+      "spray_note": {
+        "en": "Ask an agriculture officer to assess the growth stage and upper leaves before deciding on a spray.",
+        "roman_urdu": "Spray ka faisla karne se pehle zarai afsar ko fasal ka marhala aur ooper ke pattay dikhayein."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "estimate",
+        "min_pkr": 1400,
+        "max_pkr": 1800,
+        "scope": {
+          "en": "Estimate for one acre, one application. Confirm the local price.",
+          "roman_urdu": "Aik acre par aik dafa spray ka andaza. Maqami qeemat ki tasdeeq karein."
+        },
+        "example_for_costing_only": null,
+        "method": "AgroHub Academy wheat rust table. Indicative single triazole spray estimate. The source does not itemize labour.",
+        "sources": [
+          "rust_budget"
+        ]
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "rust",
+        "registry"
+      ]
+    },
+    "mildew": {
+      "crop": "Wheat",
+      "disease": "Powdery Mildew",
+      "mode": "manual",
+      "title": {
+        "en": "Possible wheat powdery mildew",
+        "roman_urdu": "Gehoon par safed phaphoondi ka shak"
+      },
+      "symptoms": {
+        "en": "White powdery patches",
+        "roman_urdu": "Safed powder jaisi teh"
+      },
+      "steps": {
+        "en": [
+          "Check lower leaves for white patches.",
+          "See if patches extend to upper leaves.",
+          "Show close photos to an agriculture officer."
+        ],
+        "roman_urdu": [
+          "Neechay ke patton par safed teh dekhein.",
+          "Dekhein kya ooper ke pattay bhi mutasir hain.",
+          "Qareeb se tasveer le kar zarai afsar ko dikhayein."
+        ]
+      },
+      "spray_note": {
+        "en": "Ask an agriculture officer to assess the growth stage and upper leaves before deciding on a spray.",
+        "roman_urdu": "Spray ka faisla karne se pehle zarai afsar ko fasal ka marhala aur ooper ke pattay dikhayein."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "estimate",
+        "min_pkr": 500,
+        "max_pkr": 700,
+        "scope": {
+          "en": "Published wheat budget per acre for one spray. Check labour separately.",
+          "roman_urdu": "Gandum ke aik spray ka shaya shuda andaza fi acre. Mazdoori ki tasdeeq alag se karein."
+        },
+        "sources": [
+          "rust_budget"
+        ],
+        "example_for_costing_only": null,
+        "method": "AgroHub Academy wheat Disease Spray Decision Table, Powdery Mildew row. Secondary estimate. Labour inclusion unspecified.",
+        "market": "Pakistan online reference",
+        "city_quote": false,
+        "checked_on": "2026-12-19"
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "mildew",
+        "registry"
+      ]
+    },
+    "bacterial": {
+      "crop": "Tomato",
+      "disease": "Bacterial Spot",
+      "mode": "manual",
+      "title": {
+        "en": "Possible bacterial spot",
+        "roman_urdu": "Tamatar par jaraseemi dhabbay ka shak"
+      },
+      "symptoms": {
+        "en": "Dark leaf or fruit spots",
+        "roman_urdu": "Pattay ya phal par kaalay dhabbay"
+      },
+      "steps": {
+        "en": [
+          "Inspect leaves and fruit for dark spots.",
+          "Avoid working among wet plants.",
+          "Ask an agriculture officer to distinguish look-alike spots."
+        ],
+        "roman_urdu": [
+          "Patton aur phal par kaalay dhabbay dekhein.",
+          "Geelay podon mein kaam na karein.",
+          "Dhabbay ki wajah zarai afsar se tasdeeq karayein."
+        ]
+      },
+      "spray_note": {
+        "en": "Confirm the cause before choosing any product.",
+        "roman_urdu": "Dawa chunne se pehle wajah ki tasdeeq karayein."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "estimate",
+        "min_pkr": 1495,
+        "max_pkr": 2400,
+        "scope": {
+          "en": "Product cost only for one application per acre. Labour and equipment extra. Confirm locally before purchase.",
+          "roman_urdu": "Aik acre par aik dafa sirf dawa ka kharcha. Mazdoori aur machine alag hain. Khareed se pehle maqami qeemat poochein."
+        },
+        "sources": [
+          "kasumin",
+          "kasumin_a",
+          "kasumin_b",
+          "kasumin_c"
+        ],
+        "example_for_costing_only": "Kasumin 2% SL",
+        "method": "Three 600 mL listings at PKR 1,495, 1,550 and 1,800. Prorated using the UPL tomato table and the explicit Tariq Agro tomato range. Low 1495 × 1, high 1800 × 4/3. Budget arithmetic only.",
+        "market": "Pakistan online reference",
+        "city_quote": false,
+        "checked_on": "2026-12-19"
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": [
+        "bacterial",
+        "registry"
+      ]
+    },
+    "unclear": {
+      "crop": "Any",
+      "disease": "Unclear or unsupported",
+      "mode": "fallback",
+      "title": {
+        "en": "More information needed",
+        "roman_urdu": "Wazeh tasveer chahiye"
+      },
+      "symptoms": {
+        "en": "No reliable match",
+        "roman_urdu": "Andaza kafi nahin"
+      },
+      "steps": {
+        "en": [
+          "Check the selected crop.",
+          "Retake one whole leaf in sharp daylight.",
+          "Show both sides to a local agriculture officer."
+        ],
+        "roman_urdu": [
+          "Fasal ka intikhab check karein.",
+          "Din ki roshni mein poore pattay ki saaf tasveer lein.",
+          "Zarai afsar ko pattay ke dono rukh dikhayein."
+        ]
+      },
+      "spray_note": {
+        "en": "Do not spray on an uncertain result.",
+        "roman_urdu": "Ghair yaqeeni nateejay par spray na karein."
+      },
+      "estimated_cost_pkr_per_acre": {
+        "status": "withheld",
+        "min_pkr": null,
+        "max_pkr": null,
+        "scope": {
+          "en": "No treatment estimate until the cause is confirmed.",
+          "roman_urdu": "Wajah ki tasdeeq tak ilaaj ka kharcha maloom nahin."
+        },
+        "sources": []
+      },
+      "safety_disclaimer": {
+        "en": "A photo is only a clue. Confirm the cause with a local agriculture officer before spraying. Verify Pakistan registration for this crop and use. Follow the product label for dose, protective equipment, re-entry and the wait before harvest.",
+        "roman_urdu": "Tasveer se sirf andaza hota hai. Spray se pehle maqami zarai afsar se wajah ki tasdeeq karayein. Pakistan mein is fasal aur maslay ke liye dawa ki registration dekhein. Miqdaar, hifazati libaas, khet mein dobara dakhil honay aur katai ya phal tornay tak ke waqfay ke liye label par amal karein."
+      },
+      "care_sources": []
+    }
+  },
+  "sources": {
+    "late": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+    "mold": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+    "curl": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/",
+    "spots": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases",
+    "rust": "https://extension.sdstate.edu/stripe-rust-and-leaf-rust-developing-winter-wheat",
+    "mildew": "https://ipm.mgcafe.uky.edu/content/powdery-mildew-wheat",
+    "bacterial": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+    "registry": "https://plantprotection.gov.pk/services/pesticide-registration/list-of-registered-pesticides-in-pakistan/",
+    "rust_budget": "https://app.agrohub.pk/academy",
+    "early_manufacturer": "https://www.syngenta.com.pk/product/crop-protection/score-250-ec-01",
+    "late_manufacturer": "https://www.syngenta.com.pk/product/crop-protection/orondis-opti-02",
+    "early_price_a": "https://growpak.store/product/score-250-ec/",
+    "early_price_b": "https://growpak.store/product/score/",
+    "late_price_a": "https://www.nationalagro.pk/shop/",
+    "late_price_b": "https://zaraimall.com/product/orondis-opti-400ml-fungicide-by-syngenta/",
+    "kasumin": "https://pk.uplcorp.com/product-details/hokko-kasumin",
+    "kasumin_a": "https://kissanmartpk.com/product/kasumin-2sl-fungicide-600-ml-arysta/",
+    "kasumin_b": "https://zaraimall.com/product/kasumin-2-sl-600-ml-pack-by-arysta/",
+    "kasumin_c": "https://tariqagro.pk/product/kasumin-2sl-fungicide-600ml-kasugamycin-2-upl",
+    "novicure": "https://pk.uplcorp.com/product-details/novicure",
+    "novicure_a": "https://tariqagro.pk/product/88",
+    "novicure_b": "https://kissanmartpk.com/product/novicure-40wg-fungicide-1-kg-arysta/",
+    "movento": "https://www.cropscience.bayer.com.pk/en-pk/products/product---detail-page.html/insecticides/movento_240_sc.html",
+    "movento_a": "https://www.kissanghar.pk/product-details?c=563&name=Movento-240sc-250ml-Bayer-Crop-Science-Spirotetramat-240-G%2Fl",
+    "movento_b": "https://tariqagro.pk/product/285",
+    "manual_service": "https://ausagri.tech/products-services/farm-machinery/"
+  },
+  "optional_service_reference": {
+    "pkr_per_acre_approx": 1000,
+    "type": "Manual knapsack application only, Pakistan market reference based on April 2025 reporting. Not included in calculations. Never add automatically.",
+    "sources": [
+      "manual_service"
+    ]
+  }
+}
