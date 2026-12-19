@@ -3,3 +3,5 @@ groq==1.7.0
 Pillow==13.0.0
 pydantic==2.13.4
 requests==2.34.2
+numpy>=2.0,<3
+ai-edge-litert==2.5.0

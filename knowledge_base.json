@@ -1,0 +1,244 @@
+{
+  "yellow": [
+    [
+      "Possible wheat stripe rust",
+      "Gehoon mein peeli kangi ka shak"
+    ],
+    [
+      "Yellow stripes along the leaf",
+      "Pattay par peeli dhaariyan"
+    ],
+    [
+      "Check upper leaves for yellow stripes.",
+      "Ooper ke patton par peeli dhaariyan dekhein."
+    ],
+    [
+      "Inspect several areas of the field.",
+      "Khet mein kai jagah fasal dekhein."
+    ],
+    [
+      "Show affected leaves to an agriculture officer today.",
+      "Aaj hi mutasira pattay zarai afsar ko dikhayein."
+    ]
+  ],
+  "brown": [
+    [
+      "Possible wheat leaf rust",
+      "Gehoon mein bhoori kangi ka shak"
+    ],
+    [
+      "Scattered orange spots",
+      "Bikhray huay narangi dhabbay"
+    ],
+    [
+      "Look for scattered orange spots.",
+      "Bikhray huay narangi dhabbay dekhein."
+    ],
+    [
+      "Inspect upper leaves at several sites.",
+      "Kai jagah ooper ke pattay dekhein."
+    ],
+    [
+      "Note the crop stage for the agriculture officer.",
+      "Zarai afsar ko fasal ka marhala batayein."
+    ]
+  ],
+  "mildew": [
+    [
+      "Possible wheat powdery mildew",
+      "Gehoon par safed phaphoondi ka shak"
+    ],
+    [
+      "White powdery patches",
+      "Safed powder jaisi teh"
+    ],
+    [
+      "Check lower leaves for white patches.",
+      "Neechay ke patton par safed teh dekhein."
+    ],
+    [
+      "See if patches extend to upper leaves.",
+      "Dekhein kya ooper ke pattay bhi mutasir hain."
+    ],
+    [
+      "Show close photos to an agriculture officer.",
+      "Qareeb se tasveer le kar zarai afsar ko dikhayein."
+    ]
+  ],
+  "late": [
+    [
+      "Possible tomato late blight · verify today",
+      "Tamatar mein late blight ka shak · aaj tasdeeq karayein"
+    ],
+    [
+      "Large irregular brown areas, sometimes with a grey-green border",
+      "Baray beqaida bhooray dhabbay, kabhi surmai sabz kinaron ke saath"
+    ],
+    [
+      "Look for spreading brown patches on other leaves and stems.",
+      "Doosray patton aur tanon par phailtay bhooray dhabbay dekhein."
+    ],
+    [
+      "Photograph both sides of the leaf and the whole plant.",
+      "Pattay ke dono rukh aur poore poday ki tasveer lein."
+    ],
+    [
+      "Show the photos to a local agriculture officer today. Do not spray based on this image.",
+      "Aaj hi zarai afsar ko dikhayein. Sirf is tasveer par spray na karein."
+    ]
+  ],
+  "early": [
+    [
+      "Possible tomato early blight",
+      "Tamatar mein ibtidai jhulsao ka shak"
+    ],
+    [
+      "Brown spots with rings",
+      "Bhooray daairay walay dhabbay"
+    ],
+    [
+      "Check lower leaves for brown rings.",
+      "Neechay ke patton par bhooray daairay dekhein."
+    ],
+    [
+      "Water at the roots without wetting foliage.",
+      "Pani jarron mein dein aur pattay khushk rakhein."
+    ],
+    [
+      "Avoid handling wet plants.",
+      "Geelay podon ko haath na lagayein."
+    ]
+  ],
+  "septoria": [
+    [
+      "Possible Septoria leaf spot",
+      "Tamatar mein Septoria ka shak"
+    ],
+    [
+      "Small pale spots with dark edges",
+      "Gehre kinaron walay halkay dhabbay"
+    ],
+    [
+      "Check older leaves for small pale spots with dark edges.",
+      "Purane patton par gehre kinaron walay chhotay dhabbay dekhein."
+    ],
+    [
+      "Keep leaves dry when watering.",
+      "Pani dete waqt pattay khushk rakhein."
+    ],
+    [
+      "Clean tools between plants.",
+      "Har poday ke baad auzaar saaf karein."
+    ]
+  ],
+  "bacterial": [
+    [
+      "Possible bacterial spot",
+      "Tamatar par jaraseemi dhabbay ka shak"
+    ],
+    [
+      "Dark leaf or fruit spots",
+      "Pattay ya phal par kaalay dhabbay"
+    ],
+    [
+      "Inspect leaves and fruit for dark spots.",
+      "Patton aur phal par kaalay dhabbay dekhein."
+    ],
+    [
+      "Avoid working among wet plants.",
+      "Geelay podon mein kaam na karein."
+    ],
+    [
+      "Ask an agriculture officer to distinguish look-alike spots.",
+      "Dhabbay ki wajah zarai afsar se tasdeeq karayein."
+    ]
+  ],
+  "healthy": [
+    [
+      "No obvious disease on this leaf",
+      "Is pattay par bimari nazar nahin aayi"
+    ],
+    [
+      "One leaf cannot establish field health",
+      "Aik patta poori fasal ka haal nahin batata"
+    ],
+    [
+      "Inspect other plants too.",
+      "Doosray poday bhi dekhein."
+    ],
+    [
+      "Watch for new spots.",
+      "Naye dhabbon par nazar rakhein."
+    ],
+    [
+      "Photograph any changes.",
+      "Tabdeeli aaye to dobara tasveer lein."
+    ]
+  ],
+  "unclear": [
+    [
+      "More information needed",
+      "Wazeh tasveer chahiye"
+    ],
+    [
+      "No reliable match",
+      "Andaza kafi nahin"
+    ],
+    [
+      "Check the selected crop.",
+      "Fasal ka intikhab check karein."
+    ],
+    [
+      "Retake one whole leaf in sharp daylight.",
+      "Din ki roshni mein poore pattay ki saaf tasveer lein."
+    ],
+    [
+      "Show both sides to a local agriculture officer.",
+      "Zarai afsar ko pattay ke dono rukh dikhayein."
+    ]
+  ],
+  "mold": [
+    [
+      "Possible tomato leaf mold",
+      "Tamatar ke pattay par phaphoondi ka shak"
+    ],
+    [
+      "Yellow patches above with olive growth underneath",
+      "Ooper peelay dhabbay, neeche zaitooni teh"
+    ],
+    [
+      "Look for yellow patches on top and olive growth underneath.",
+      "Ooper peelay dhabbay aur neeche zaitooni teh dekhein."
+    ],
+    [
+      "Photograph both sides of the leaf.",
+      "Pattay ke dono rukh ki tasveer lein."
+    ],
+    [
+      "Show them to a local agriculture officer.",
+      "Maqami zarai afsar ko dikhayein."
+    ]
+  ],
+  "curl": [
+    [
+      "Possible tomato yellow leaf curl virus",
+      "Tamatar mein peelay pattay murnay walay virus ka shak"
+    ],
+    [
+      "Yellow margins and upward curling of new leaves",
+      "Naye patton ke peelay kinaray aur ooper ki taraf murao"
+    ],
+    [
+      "Check new leaves for yellow edges and upward curling.",
+      "Naye patton ke peelay kinaray aur ooper ki taraf murao dekhein."
+    ],
+    [
+      "Photograph the entire plant.",
+      "Pooray poday ki tasveer lein."
+    ],
+    [
+      "Ask a local agriculture officer to check the plant.",
+      "Maqami zarai afsar se poda check karayein."
+    ]
+  ]
+}
