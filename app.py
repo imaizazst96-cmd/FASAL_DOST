@@ -1,4 +1,4 @@
-"""Fasal Dost AI — tomato CNN prototype, Groq-assisted fertilizer guide."""
+"""Fasal Dost AI — tomato CNN prototype, Groq-assisted spray guide."""
 import base64, hashlib, html, io, json, threading, zipfile
 from pathlib import Path
 import numpy as np
@@ -30,6 +30,34 @@ def load_cnn(digest):
         raise ValueError("Unsupported tensor format")
     return engine,x["index"],y["index"],threading.Lock()
 
+def likely_leaf(raw):
+    """Local screening heuristic, not a botanical species classifier.
+    Require green/yellow-green texture and reject large areas of flat UI.
+    No screenshot hashes, filenames, external APIs, or disease scores are used.
+    """
+    with Image.open(io.BytesIO(raw), formats=["JPEG","PNG","WEBP"]) as im:
+        if im.width*im.height>21_000_000 or min(im.size)<96 or getattr(im,"is_animated",False):
+            return False
+        im=ImageOps.exif_transpose(im).convert("RGB")
+        im.thumbnail((448,448))
+        a=np.asarray(im,dtype=np.int16)
+    h,w=a.shape[:2]
+    if min(h,w)<80:
+        return False
+    r,g,b=a.transpose(2,0,1)
+    foliage=(g>40)&(g-b>14)&(g>=.87*r)&(2*g-r-b>22)
+    change=np.maximum(np.abs(np.diff(a,axis=0)[:,:-1]).max(-1),
+                      np.abs(np.diff(a,axis=1)[:-1]).max(-1))
+    flat=change<3
+    # Capture broad panels, blank documents and mobile or desktop UI bars.
+    if flat.mean()>.56 or (flat.mean(axis=1)>.86).mean()>.34:
+        return False
+    texture=(change>=4)&foliage[:-1,:-1]
+    center=np.s_[h//4:3*h//4,w//4:3*w//4]
+    return bool(foliage.mean()>=.12 and foliage[center].mean()>=.10
+                and texture.mean()>=.06 and texture[center].mean()>=.045)
+
+
 def classify(original):
     engine,src,dst,lock=load_cnn(MODEL_DIGEST)
     with Image.open(io.BytesIO(original)) as image:
@@ -46,7 +74,7 @@ def classify(original):
 def normalize(raw):
     if len(raw)>8*1024**2:
         raise ValueError("file size")
-    with Image.open(io.BytesIO(raw),formats=["JPEG","PNG"]) as im:
+    with Image.open(io.BytesIO(raw),formats=["JPEG","PNG","WEBP"]) as im:
         if im.width*im.height>21000000 or min(im.size)<96:
             raise ValueError("dimensions")
         im=ImageOps.exif_transpose(im).convert("RGB")
@@ -198,18 +226,50 @@ import time
 
 STAGES = {"unknown":("Not sure","Maloom nahin"),"growth":("Leaf growth","Pattay barh rahe hain"),
           "flowers":("Flowering","Phool aa rahe hain"),"fruit":("Fruiting","Phal lag raha hai")}
-FEED = {
-    "urea":("Urea supplies nitrogen. Too much nitrogen can increase leaf growth and delay fruiting.",
-            "Urea se nitrogen milti hai. Zyada nitrogen se pattay barh sakte hain aur phal der se lag sakta hai."),
-    "dap":("DAP supplies phosphorus and nitrogen. Check whether your soil report recommends phosphorus before buying it.",
-           "DAP se phosphorus aur nitrogen milti hai. Kharidne se pehle mitti ki report mein phosphorus ki sifarish dekhein."),
-    "potash":("Potash supplies potassium. Check the soil test for potassium needs before adding it.",
-              "Potash se potassium milta hai. Daalne se pehle mitti ki report mein potassium ki zaroorat dekhein."),
-    "prior":("Tell your agriculture officer which fertilizers you used and when before deciding on another application.",
-             "Mazeed khaad se pehle zarai afsar ko batayein ke pehle kaun si khaad kab di thi."),
-    "report":("Take your soil report and the bag label to an agriculture officer to work out an amount for your field.",
-              "Durust miqdaar ke liye mitti ki report aur khaad ki bori ka label zarai afsar ko dikhayein.")
+NOTICES = {
+    "fungal": [
+        "Do not spray from a photo alone. If confirmed, ask whether a protective fungicide registered in Pakistan for this disease on tomatoes is needed.",
+        "Sirf tasveer dekh kar spray na karein. Tasdeeq ke baad zarai afsar se poochein ke kya tamatar ki is bimari ke liye Pakistan mein registered phaphoondi kush dawa zaroori hai."
+    ],
+    "latecheck": [
+        "Contact an agriculture officer today. If confirmed, ask about a product specifically labeled for tomato late blight. Do not assume any fungicide will work.",
+        "Aaj hi zarai afsar se rabta karein. Tasdeeq ke baad tamatar ke late blight ke liye label shuda dawa ka poochein. Har phaphoondi kush dawa is par asar nahin karti."
+    ],
+    "virus": [
+        "A fungicide cannot cure this virus. Check under leaves for whiteflies. Get advice before considering insect control.",
+        "Phaphoondi kush dawa is virus ka ilaaj nahin. Patton ke neeche safed makhi dekhein. Keeron ke spray se pehle zarai afsar se mashwara karein."
+    ],
+    "noaction": [
+        "This photo gives no reason to spray. Keep checking other plants.",
+        "Is tasveer par spray ki zaroorat nazar nahin aati. Doosray poday bhi dekhein."
+    ],
+    "waitcheck": [
+        "Do not spray on this uncertain result. Ask an agriculture officer to check the plant first.",
+        "Is ghair yaqeeni nateejay par spray na karein. Pehle zarai afsar se poday ki jaanch karayein."
+    ],
+    "harvest": [
+        "Before any approved spray, check how long the label says to wait before harvesting.",
+        "Kisi bhi manzoor shuda spray se pehle label par dekhein ke phal tornay se pehle kitna intezar karna hai."
+    ],
+    "gear": [
+        "Before any spray, check the label for protective clothing and how long to keep people out of the field.",
+        "Spray se pehle label par hifazati libaas aur khet mein dobara dakhil honay ke waqt ki hidayaat parhein."
+    ],
+    "wind": [
+        "Check wind at the field and the rain free period on the product label. A city forecast cannot tell you it is safe to spray.",
+        "Khet mein hawa aur label par barish se pak waqfa dekhein. Sirf shehar ka mausam dekh kar spray ka faisla na karein."
+    ],
+    "airflow": [
+        "Improve air circulation around the plants and keep the leaves dry.",
+        "Podon ke darmiyan hawa ka guzar behtar banayein aur pattay khushk rakhein."
+    ]
 }
+
+def core_advice(key,weak):
+    if weak:
+        return ("waitcheck",)
+    return {"late":("latecheck",),"mold":("airflow","fungal"),"early":("fungal",),
+            "septoria":("fungal",),"curl":("virus",),"healthy":("noaction",)}[key]
 
 def groq_key():
     if os.getenv("GROQ_API_KEY"):
@@ -220,36 +280,38 @@ def groq_key():
         return ""
 
 @st.cache_data(ttl=21600,show_spinner=False,max_entries=80)
-def compose_feed(label,stage,weak,key_id,_token):
-    # Constrain the output to phrases with corresponding bilingual recordings.
-    props={k:{"type":"string","enum":v} for k,v in
-        (("nutrient",["urea","dap","potash"]),("next",["prior","report"]))}
-    schema={"type":"object","properties":props,"additionalProperties":False,"required":list(props)}
-    prompt=("Compose a two-part tomato fertilizer education note using the supplied phrases. "
-            "Select the most useful nutrient fact for the growth stage and a practical next step. "
-            "The CNN label is provisional. Never diagnose, recommend a product, or infer a deficiency. "
-            "No soil test values are available. Return only the JSON keys nutrient and next, using the phrase IDs. ")
+def compose_spray(label,stage,weak,key_id,_token):
+    choices=["gear","harvest","wind"]
+    props={"tip":{"type":"string","enum":choices}}
+    schema={"type":"object","properties":props,"additionalProperties":False,"required":["tip"]}
+    prompt=("Select one additional spray safety reminder for the tomato growth stage. "
+            "Prefer harvest for fruiting crops. Do not diagnose, select a product or generate a dose. "
+            "Return JSON with only the key tip and a listed ID. ")
     response=requests.post("https://api.groq.com/openai/v1/chat/completions",
         headers={"Authorization":"Bearer "+_token},timeout=(3,9),json={
         "model":"openai/gpt-oss-20b","reasoning_effort":"low","max_completion_tokens":600,
-        "messages":[{"role":"system","content":prompt+json.dumps({k:v[0] for k,v in FEED.items()})},
+        "messages":[{"role":"system","content":prompt+json.dumps({k:v[0] for k,v in NOTICES.items() if k in choices})},
             {"role":"user","content":json.dumps({"crop":"tomato","stage":stage,"possible_match":label,"weak":weak})}],
-        "response_format":{"type":"json_schema","json_schema":{"name":"feed_note","strict":False,"schema":schema}}})
+        "response_format":{"type":"json_schema","json_schema":{"name":"spray_tip","strict":False,"schema":schema}}})
     response.raise_for_status()
     obj=json.loads(response.json()["choices"][0]["message"]["content"])
     if not isinstance(obj,dict) or set(obj)!=set(props) or any(obj[k] not in props[k]["enum"] for k in props):
         raise ValueError("Invalid note")
-    return (obj["nutrient"],obj["next"])
+    return obj["tip"]
 
-def fertilizer(key,stage,weak):
-    fallback=("urea","prior") if stage in ("flowers","fruit") else ("dap","report")
+def spray_notes(key,stage,weak):
+    core=core_advice(key,weak)
+    if weak or key in ("healthy","curl"):
+        return core,"fixed"
+    fallback=core+(("harvest" if stage=="fruit" else "gear"),)
     token=groq_key()
     if not token:
         return fallback,"no_key"
     if st.session_state.get("cooldown",0)>time.time():
         return fallback,"limit"
     try:
-        return compose_feed(LABELS[CODES.index(key)],stage,weak,hashlib.sha256(token.encode()).hexdigest(),token),"groq"
+        tip=compose_spray(LABELS[CODES.index(key)],stage,weak,hashlib.sha256(token.encode()).hexdigest(),token)
+        return core+(tip,),"groq"
     except requests.HTTPError as err:
         if err.response is not None and err.response.status_code==429:
             seconds=err.response.headers.get("Retry-After","60")
@@ -290,7 +352,7 @@ def main():
     if not NOTES.is_file() or not MEDIA.is_file():
         st.error("Keep voice_notes.zip and fasal_media.zip beside app.py. Dono ZIP files upload karein.")
         return
-    crop=st.radio("Crop",["Tomato","Wheat"],horizontal=True,width="stretch",
+    crop=st.radio("Crop",["Tomato","Wheat"],key="crop_type",horizontal=True,width="stretch",
         format_func=lambda c:("🍅 "+t("Tomato scan","Tamatar ki jaanch")) if c=="Tomato" else ("🌾 "+t("Wheat guide","Gehoon ki rehnumai")))
     wheat=crop=="Wheat"
     if wheat:
@@ -298,15 +360,15 @@ def main():
                   "Gehoon ki rehnumai ke liye masla chunein. CNN sirf tamatar ke pattay pehchanta hai."))
         key=st.selectbox(t("Topic","Masla"),["yellow","brown","mildew"],format_func=lambda k:CARDS[k][0][lang])
         display(CARDS[key][1][lang],"step")
-        st.audio(sound(["guide",key,"feed","caution"],lang),format="audio/mpeg")
+        st.audio(sound(["guide",key,"waitcheck","caution"],lang),format="audio/mpeg")
         for step in CARDS[key][2:]:
             st.write(step[lang])
         return
-    st.caption(t("Tomato leaves only. The model always picks one of six labels, even for unrelated photos.",
-                 "Sirf tamatar ka patta dikhayein. Ghalat tasveer par bhi model chhay mein se aik naam chunta hai."))
+    st.caption(t("Use a real tomato leaf photo. Center one leaf in daylight, with some green visible. Avoid screenshots.",
+                 "Din ki roshni mein tamatar ka aik patta beech mein rakhein. Kuch hara hissa nazar aaye. Screenshot na bhejein."))
     if st.button(t("🔊  Hear instructions","🔊  Madad sunain"),width="stretch"):
         st.audio(sound(["intro"],lang),format="audio/mpeg",autoplay=True)
-    mode=st.radio("Photo",["upload","camera","sample"],horizontal=True,width="stretch",
+    mode=st.radio("Photo",["upload","camera","sample"],key="photo_mode",horizontal=True,width="stretch",
         format_func=lambda k:{"upload":t("Upload","Tasveer"),"camera":"Camera","sample":t("Example","Misaal")}[k])
     raw=None
     if mode=="sample":
@@ -316,31 +378,55 @@ def main():
         st.caption(t("PlantVillage sample · real CNN prediction","PlantVillage ki misaal · CNN ka asal andaza"))
     else:
         f=(st.camera_input(t("Take a photo","Tasveer lein"),key=f"cam{s.epoch}") if mode=="camera" else
-            st.file_uploader(t("Leaf photo · JPG or PNG · up to 8 MB","Pattay ki tasveer · JPG ya PNG · 8 MB"),type=["jpg","jpeg","png"],key=f"file{s.epoch}"))
+            st.file_uploader(t("Leaf photo · JPG, PNG or WebP · up to 8 MB","Pattay ki tasveer · JPG, PNG ya WebP · 8 MB"),type=["jpg","jpeg","png","webp"],key=f"file{s.epoch}"))
         if f:
             raw=f.getvalue()
     stage=st.selectbox(t("Growth stage (optional)","Fasal ka marhala (agar maloom ho)"),list(STAGES),
         format_func=lambda k:STAGES[k][lang],key="stage")
-    st.caption(t("The CNN checks the photo here. Groq receives only the tomato label, uncertainty flag and growth stage for nutrition tips.",
-                 "Tasveer CNN dekhta hai. Khaad ki maloomat ke liye Groq ko sirf andaza, us ki mazbooti aur fasal ka marhala jata hai."))
+    st.caption(t("The CNN checks the photo here. Groq receives only the tomato label, uncertainty flag and growth stage for a spray safety reminder.",
+                 "Tasveer CNN dekhta hai. Spray ke mashwaray ke liye Groq ko sirf andaza, us ki mazbooti aur fasal ka marhala jata hai."))
     identity=(mode,stage,hashlib.sha256(raw or b"").hexdigest())
     if s.get("identity")!=identity:
         s.result=None
+        s.blocked=False
+        s.spray_info=None
         s.identity=identity
     if raw:
         try:
             preview=normalize(raw)
         except (OSError,ValueError,Image.DecompressionBombError):
-            st.error(t("Use a clear JPG or PNG, 96 px minimum, up to 8 MB and 21 MP.","Saaf JPG ya PNG dein. Kam az kam 96 pixels, zyada se zyada 8 MB aur 21 MP."))
+            st.error(t("Use a clear JPG, PNG or WebP, 96 px minimum, up to 8 MB and 21 MP.","Saaf JPG, PNG ya WebP dein. Kam az kam 96 pixels, zyada se zyada 8 MB aur 21 MP."))
             st.audio(sound(["bad"],lang),format="audio/mpeg")
             return
         st.image(preview,width=210)
     run=st.button(t("🔍  Check leaf & listen","🔍  Jaanch karein aur sunain"),type="primary",width="stretch")
     if run:
+        s.result=None
+        s.spray_info=None
+        s.blocked=False
         if not raw:
             st.warning(t("Add a photo first.","Pehle tasveer dein."))
             st.audio(sound(["need"],lang),format="audio/mpeg",autoplay=True)
             return
+        try:
+            s.blocked=not likely_leaf(raw)
+        except (OSError,ValueError,Image.DecompressionBombError):
+            s.blocked=True
+    if s.get("blocked",False):
+        display(t("No clear leaf detected","Patta wazeh nazar nahin aaya"),"topic")
+        display(t("No disease or spray result. Use the camera to take a close photo of one tomato leaf in daylight. Avoid screenshots and plain backgrounds filling the frame.",
+                  "Bimari ya spray ka faisla nahin hua. Screenshot ki jagah camera se din ki roshni mein tamatar ke aik pattay ki qareebi tasveer lein."),"warn")
+        replay=st.button(t("🔊 Hear instructions again","🔊 Dobara sunain"),width="stretch")
+        if run or replay:
+            s.retake_count=s.get("retake_count",0)+1
+        with st.container(key="retake"+str(s.get("retake_count",0))):
+            st.audio(sound(["not_leaf","intro"],lang),format="audio/mpeg",autoplay=run or replay)
+        if st.button(t("Take another photo","Doosri tasveer lein"),width="stretch"):
+            s.epoch+=1
+            s.blocked=False
+            st.rerun()
+        return
+    if run:
         try:
             with st.spinner(t("Checking leaf…","Patta dekh rahe hain…")):
                 s.result=classify(raw)
@@ -351,8 +437,8 @@ def main():
             return
         if s.result:
             k,v=s.result[0]
-            with st.spinner(t("Preparing fertilizer information…","Khaad ki maloomat…")):
-                s.feed=fertilizer(k,stage,v<60 or v-s.result[1][1]<15)
+            with st.spinner(t("Preparing spray guidance…","Spray ka mashwara…")):
+                s.spray_info=spray_notes(k,stage,v<60 or v-s.result[1][1]<15)
     if s.result:
         key,score=s.result[0]
         card=CARDS[key]
@@ -364,8 +450,8 @@ def main():
             st.caption(t("Model score only. One photo cannot confirm the cause.","Yeh model ka score hai. Aik tasveer se wajah ki tasdeeq nahin hoti."))
             if weak:
                 display(t("Uncertain match. Try a clearer daylight photo.","Kamzor andaza. Din ki roshni mein dobara tasveer lein."),"warn")
-            notes,provider=s.feed
-            audio=sound(["Tomato"]+(["uncertain"] if weak else [])+[key,"feed",*notes,"caution"],lang)
+            notes,provider=s.spray_info
+            audio=sound(["Tomato"]+(["uncertain"] if weak else [])+[key,*notes,"caution"],lang)
             replay=st.button(t("🔊 Replay advice","🔊 Dobara sunain"),width="stretch")
             play=run or replay or s.get("lastlang")!=lang
             s.lastlang=lang
@@ -377,16 +463,15 @@ def main():
             display(t("WHAT TO CHECK","KYA DEKHEIN"),"eyebrow")
             for i,step in enumerate(card[2:],1):
                 display(f"{i}. {step[lang]}","step")
-            display(t("FERTILIZER","KHAAD"),"eyebrow")
-            display(t("A leaf photo cannot tell you which fertilizer to use. Fertilizer does not cure leaf disease. Choose nutrients based on a soil test and crop stage.",
-                      "Tasveer se khaad ki zaroorat maloom nahin hoti. Khaad pattay ki bimari ka ilaaj nahin. Mitti ke test aur fasal ke marhalay ke mutabiq khaad chunein."),"warn")
-            source={"groq":("Groq · selected nutrition tips","Groq · khaad ki maloomat"),
+            display(t("SPRAY GUIDANCE","SPRAY KA MASHWARA"),"eyebrow")
+            source={"groq":("Groq · extra safety reminder","Groq · izafi ehtiyaat"),
+                "fixed":("Field guide","Zarai rehnumai"),
                 "limit":("Saved tips · Groq rate limit","Mehfooz mashwara · Groq ki had poori"),
                 "no_key":("Saved tips · Groq key missing","Mehfooz mashwara · Groq key nahin"),
                 "offline":("Saved tips · Groq unavailable","Mehfooz mashwara · Groq dastiyab nahin")}
             st.caption(source[provider][lang]+" · "+STAGES[stage][lang])
             for note in notes:
-                display(FEED[note][lang],"step")
+                display(NOTICES[note][lang],"step")
             display(t("Confirm with a local agriculture officer before spraying.","Spray se pehle maqami zarai afsar se tasdeeq karein."),"safety")
         if st.button(t("Scan another leaf","Doosra patta dekhein"),width="stretch"):
             s.result=None
@@ -401,9 +486,9 @@ def main():
             st.write(t("Highest hourly rain chance in 24 hours","24 ghanton mein barish ka sab se zyada fi ghanta imkaan")+f" · {prob:g}%")
             st.caption("Open-Meteo · "+city+" · "+stamp+" PKT")
     with st.expander(t("About this prototype","Is model ke baray mein")):
-        st.write(t("Our team fine-tuned MobileNetV3Large for six tomato categories. Phase 1 scored 70.34% on 118 held-out photos. Photos are processed on the Streamlit server. No external AI service receives them.",
-                   "Team ne MobileNetV3Large ko tamatar ki chhay qisamon par train kiya. 118 tasveeron par 70.34% jawab sahi thay. Tasveer sirf Streamlit server par check hoti hai."))
-        st.markdown("[Mendeley](https://data.mendeley.com/datasets/3mbnb82mxd/2) · [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset) · [Soil tests · UMN](https://extension.umn.edu/agriculture/specialty-crops/interpreting-soil-tests-for-fruit-and-vegetable-crops) · [Tomato nutrition · UMN](https://extension.umn.edu/vegetables/growing-tomatoes) · [Open-Meteo](https://open-meteo.com/)")
+        st.write(t("A basic color and texture check filters likely screenshots. It cannot verify the species or reject every unrelated object. Our team fine-tuned MobileNetV3Large for six tomato categories. Phase 1 scored 70.34% on 118 held-out photos. Photos are processed on the Streamlit server. No external AI service receives them.",
+                   "Rang aur banawat ki jaanch har ghalat tasveer ko nahin rok sakti. Team ne MobileNetV3Large ko tamatar ki chhay qisamon par train kiya. 118 tasveeron par 70.34% jawab sahi thay. Tasveer sirf Streamlit server par check hoti hai."))
+        st.markdown("[Mendeley](https://data.mendeley.com/datasets/3mbnb82mxd/2) · [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset) · [Pakistan registered pesticides](https://plantprotection.gov.pk/services/pesticide-registration/list-of-registered-pesticides-in-pakistan/) · [Late blight](https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight) · [Leaf spots](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases) · [Leaf mold](https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold) · [Yellow leaf curl](https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/) · [Open-Meteo](https://open-meteo.com/)")
 
 if __name__=="__main__":
     main()
